@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DART 매칭 테스트</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: background-color 0.3s;
+        }
+
+        .navbar .nav-links a:hover,
+        .navbar .nav-links a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .test-section {
+            margin-bottom: 30px;
+        }
+
+        .test-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn:disabled {
+            background: #bdc3c7;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        .example-queries {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .example-queries h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .example-item {
+            background: white;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid #3498db;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .example-item:hover {
+            background: #e8f4fd;
+            transform: translateX(5px);
+        }
+
+        .example-tag {
+            background: #3498db;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: #3498db;
+            font-size: 18px;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 10px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .results {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .match-summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .match-summary h3 {
+            margin-bottom: 15px;
+        }
+
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .match-section {
+            margin-bottom: 25px;
+        }
+
+        .match-section h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .exact-match {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+        }
+
+        .partial-match {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+        }
+
+        .similarity-match {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        .match-list {
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .match-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: grid;
+            grid-template-columns: 1fr 120px 100px auto;
+            align-items: center;
+            gap: 15px;
+            transition: background-color 0.2s;
+        }
+
+        .match-item:hover {
+            background: white;
+        }
+
+        .match-item:last-child {
+            border-bottom: none;
+        }
+
+        .company-name {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .match-type {
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .type-exact {
+            background: #d5e8d4;
+            color: #27ae60;
+        }
+
+        .type-partial {
+            background: #fef9e7;
+            color: #f39c12;
+        }
+
+        .type-similarity {
+            background: #fadbd8;
+            color: #e74c3c;
+        }
+
+        .period {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .similarity-score {
+            background: #3498db;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .no-results {
+            text-align: center;
+            color: #666;
+            padding: 40px;
+            font-style: italic;
+        }
+
+        .clear-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .csv-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #27ae60;
+        }
+
+        .csv-section h4 {
+            color: #27ae60;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .compact-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .compact-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .compact-table th {
+            background: #3498db;
+            color: white;
+            padding: 10px 8px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .compact-table td {
+            padding: 8px;
+            border-bottom: 1px solid #ecf0f1;
+            vertical-align: middle;
+        }
+
+        .compact-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .compact-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-match-type {
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .table-type-exact {
+            background: #d5e8d4;
+            color: #27ae60;
+        }
+
+        .table-type-partial {
+            background: #fef9e7;
+            color: #f39c12;
+        }
+
+        .table-type-similarity {
+            background: #fadbd8;
+            color: #e74c3c;
+        }
+
+        .compact-filename {
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            color: #666;
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .toggle-view-btn {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin: 5px;
+        }
+
+        .toggle-view-btn:hover {
+            background: #7f8c8d;
+        }
+
+        /* 프롬프트 모달 스타일 */
+        .prompt-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .prompt-modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: none;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .prompt-close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .prompt-close:hover {
+            color: #000;
+        }
+
+        .prompt-text {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            border-left: 4px solid #3498db;
+            margin-top: 15px;
+        }
+
+        .prompt-hover {
+            transition: all 0.2s;
+        }
+
+        .prompt-hover:hover {
+            background: #2980b9 !important;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">🔍 DART 매칭 시스템</div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/test" class="active">매칭 테스트</a>
+                <a href="/documents">문서 목록</a>
+                <a href="/logs">검색 로그</a>
+            </div>
+        </nav>
+
+        <div class="header">
+            <h1>🧪 매칭 테스트</h1>
+            <p>자연어 질문을 입력하고 정보추출부터 3단계 매칭까지 전 과정을 체험해보세요</p>
+        </div>
+
+        <div class="content-card">
+            <div class="test-section">
+                <h2>🎯 질문부터 매칭까지 전체 테스트</h2>
+
+                <div class="input-group">
+                    <label for="companyName">자연어 질문을 입력하세요:</label>
+                    <input type="text" id="companyName" placeholder="예: 네이버 작년 1분기 실적 알려줘, 삼전 최근 보고서, lg엔솔 실적...">
+                </div>
+
+                <div>
+                    <button class="btn" onclick="testMatching()">🔍 매칭 테스트</button>
+                    <button class="btn clear-btn" onclick="clearResults()">🗑️ 결과 초기화</button>
+                </div>
+            </div>
+
+            <div class="example-queries">
+                <h3>💡 테스트 예시 질문</h3>
+                <div class="example-item" onclick="setCompany('네이버 작년 1분기 실적 알려줘')">
+                    <span>네이버 작년 1분기 실적 알려줘</span>
+                    <span class="example-tag">정확매칭</span>
+                </div>
+                <div class="example-item" onclick="setCompany('삼전 최근 보고서')">
+                    <span>삼전 최근 보고서</span>
+                    <span class="example-tag">유사도매칭</span>
+                </div>
+                <div class="example-item" onclick="setCompany('카카오 실적 보여줘')">
+                    <span>카카오 실적 보여줘</span>
+                    <span class="example-tag">부분매칭</span>
+                </div>
+                <div class="example-item" onclick="setCompany('lg엔솔 2024년 1분기')">
+                    <span>lg엔솔 2024년 1분기</span>
+                    <span class="example-tag">유사도매칭</span>
+                </div>
+                <div class="example-item" onclick="setCompany('삼성전자 분기 보고서')">
+                    <span>삼성전자 분기 보고서</span>
+                    <span class="example-tag">정확매칭</span>
+                </div>
+                <div class="example-item" onclick="setCompany('현대차 작년 실적')">
+                    <span>현대차 작년 실적</span>
+                    <span class="example-tag">유사도매칭</span>
+                </div>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>매칭 테스트 중입니다...</p>
+            </div>
+
+            <div class="results" id="results">
+                <div class="match-summary" id="matchSummary">
+                    <h3>📊 매칭 결과 요약</h3>
+                    <div id="summaryContent"></div>
+                    <div class="summary-stats" id="summaryStats"></div>
+                </div>
+
+                <div class="match-section" id="exactSection" style="display: none;">
+                    <h4 class="exact-match">
+                        🥇 정확 매칭 (Exact Match)
+                        <span id="exactCount"></span>
+                    </h4>
+                    <div class="match-list" id="exactMatches"></div>
+                </div>
+
+                <div class="match-section" id="partialSection" style="display: none;">
+                    <h4 class="partial-match">
+                        🥈 부분 매칭 (Partial Match)
+                        <span id="partialCount"></span>
+                    </h4>
+                    <div class="match-list" id="partialMatches"></div>
+                </div>
+
+                <div class="match-section" id="similaritySection" style="display: none;">
+                    <h4 class="similarity-match">
+                        🥉 유사도 매칭 (Similarity Match)
+                        <span id="similarityCount"></span>
+                    </h4>
+                    <div class="match-list" id="similarityMatches"></div>
+                </div>
+
+                <div class="no-results" id="noResults" style="display: none;">
+                    <h3>😔 매칭 결과가 없습니다</h3>
+                    <p>입력하신 회사명과 일치하는 데이터를 찾을 수 없습니다.</p>
+                    <p>다른 회사명을 시도해보세요.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 프롬프트 모달 -->
+    <div id="promptModal" class="prompt-modal">
+        <div class="prompt-modal-content">
+            <span class="prompt-close">&times;</span>
+            <h3 style="color: #2c3e50; margin-bottom: 15px;">🤖 HCX-007 정보추출 프롬프트</h3>
+            <p style="color: #666; margin-bottom: 15px;">
+                HyperCLOVA X가 사용자 질문에서 회사명, 연도, 분기를 추출할 때 사용하는 프롬프트입니다.
+            </p>
+            <div class="prompt-text" id="promptText">
+                <!-- 프롬프트 내용이 여기에 표시됩니다 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setCompany(query) {
+            document.getElementById('companyName').value = query;
+        }
+
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        async function testMatching() {
+            const query = document.getElementById('companyName').value.trim();
+            if (!query) {
+                alert('질문을 입력해주세요.');
+                return;
+            }
+
+            showLoading();
+
+            try {
+                const response = await fetch('/api/test_query', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ query: query })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.detail || '처리 중 오류가 발생했습니다.');
+                }
+
+                displayResults(result);
+            } catch (error) {
+                alert('매칭 테스트 중 오류가 발생했습니다: ' + error.message);
+            } finally {
+                hideLoading();
+            }
+        }
+
+        function displayResults(result) {
+            const resultsDiv = document.getElementById('results');
+            const summaryContentDiv = document.getElementById('summaryContent');
+            const summaryStatsDiv = document.getElementById('summaryStats');
+
+            // 요약 정보 표시 (원본 질문과 추출된 정보 포함)
+            let summaryContent = `<p>입력한 질문: <strong>"${result.original_query || result.input_company}"</strong></p>`;
+
+            if (result.extracted_info) {
+                summaryContent += `
+                    <div style="background: #e8f4fd; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                        <h5 style="color: #2980b9; margin-bottom: 10px;">
+                            🤖 HCX-007 정보추출 결과:
+                            <span class="prompt-hover" title="프롬프트 보기" style="cursor: help; margin-left: 10px; font-size: 12px; background: #3498db; color: white; padding: 2px 6px; border-radius: 10px;">📝 프롬프트</span>
+                        </h5>
+                        <p><strong>회사명:</strong> ${result.extracted_info.company_name}</p>
+                        <p><strong>연도:</strong> ${result.extracted_info.year}</p>
+                        <p><strong>분기:</strong> ${result.extracted_info.quarter}분기</p>
+                    </div>
+                `;
+            }
+
+            summaryContentDiv.innerHTML = summaryContent;
+
+            // 프롬프트 모달 이벤트 리스너 추가
+            if (result.hcx_prompt) {
+                const promptHover = document.querySelector('.prompt-hover');
+                if (promptHover) {
+                    promptHover.addEventListener('click', () => showPromptModal(result.hcx_prompt));
+                }
+            }
+
+            summaryStatsDiv.innerHTML = `
+                <div class="stat-item">
+                    <div class="stat-number">${result.match_summary.exact_count}</div>
+                    <div>정확 매칭</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">${result.match_summary.partial_count}</div>
+                    <div>부분 매칭</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">${result.match_summary.similarity_count}</div>
+                    <div>유사도 매칭</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">${result.match_summary.total_matches}</div>
+                    <div>전체 매칭</div>
+                </div>
+            `;
+
+            // 각 섹션 표시
+            displayMatchSection('exact', result.exact_matches);
+            displayMatchSection('partial', result.partial_matches);
+            displayMatchSection('similarity', result.similarity_matches);
+
+            // 결과가 없으면 메시지 표시
+            if (result.match_summary.total_matches === 0) {
+                document.getElementById('noResults').style.display = 'block';
+            } else {
+                document.getElementById('noResults').style.display = 'none';
+            }
+
+            resultsDiv.style.display = 'block';
+        }
+
+        function displayMatchSection(type, matches) {
+            const section = document.getElementById(`${type}Section`);
+            const countSpan = document.getElementById(`${type}Count`);
+            const matchesDiv = document.getElementById(`${type}Matches`);
+
+            if (matches.length > 0) {
+                countSpan.textContent = `(${matches.length}개)`;
+
+                matchesDiv.innerHTML = matches.map(match => {
+                    const typeClass = `type-${type}`;
+                    const similarityInfo = match.similarity ?
+                        `<span class="similarity-score">${(match.similarity * 100).toFixed(1)}%</span>` : '';
+
+                    return `
+                        <div class="match-item">
+                            <div class="company-name">${match.company_name}</div>
+                            <div class="period">${match.year}년 ${match.quarter}분기</div>
+                            <div class="match-type ${typeClass}">${match.match_type}</div>
+                            <div>${similarityInfo}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                section.style.display = 'block';
+            } else {
+                section.style.display = 'none';
+            }
+        }
+
+        function clearResults() {
+            document.getElementById('companyName').value = '';
+            document.getElementById('results').style.display = 'none';
+        }
+
+        // 프롬프트 모달 관련 함수들
+        function showPromptModal(promptText) {
+            const modal = document.getElementById('promptModal');
+            const promptTextDiv = document.getElementById('promptText');
+
+            promptTextDiv.textContent = promptText;
+            modal.style.display = 'block';
+        }
+
+        function hidePromptModal() {
+            document.getElementById('promptModal').style.display = 'none';
+        }
+
+        // 모달 이벤트 리스너
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('promptModal');
+            const closeBtn = document.querySelector('.prompt-close');
+
+            // X 버튼 클릭 시 모달 닫기
+            closeBtn.addEventListener('click', hidePromptModal);
+
+            // 모달 외부 클릭 시 모달 닫기
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    hidePromptModal();
+                }
+            });
+
+            // ESC 키로 모달 닫기
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
+                    hidePromptModal();
+                }
+            });
+        });
+
+        // Enter 키 이벤트
+        document.getElementById('companyName').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                testMatching();
+            }
+        });
+    </script>
+</body>
+</html>

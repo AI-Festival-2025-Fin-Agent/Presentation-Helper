@@ -1,0 +1,191 @@
+INFO:     Started server process [1155093]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('0.0.0.0', 1001): address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1155238]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('0.0.0.0', 1001): address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1155460]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:1001 (Press CTRL+C to quit)
+INFO:     14.52.8.140:63397 - "GET /documents HTTP/1.1" 200 OK
+INFO:     14.52.8.140:63397 - "GET /api/companies HTTP/1.1" 200 OK
+INFO:     27.0.238.182:35786 - "GET / HTTP/1.1" 200 OK
+INFO:     27.0.238.69:50290 - "GET / HTTP/1.1" 200 OK
+INFO:     211.231.103.92:35232 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     211.231.103.91:49946 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     211.231.103.91:55892 - "GET / HTTP/1.1" 200 OK
+INFO:     14.52.8.140:61425 - "GET / HTTP/1.1" 200 OK
+INFO:     14.52.8.140:61425 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     14.52.8.140:63410 - "GET / HTTP/1.1" 200 OK
+INFO:     14.52.8.140:63437 - "GET /test HTTP/1.1" 200 OK
+[QUERY-MATCH] 사용자 질문: 네이버 작년 1분기 실적 알려줘
+[QUERY-MATCH] 추출된 정보: {'company_name': 'NAVER', 'year': 2024, 'quarter': 1}
+INFO:     14.52.8.140:63437 - "POST /api/test_query HTTP/1.1" 200 OK
+INFO:     14.52.8.140:63438 - "GET / HTTP/1.1" 200 OK
+INFO:     14.52.8.140:63438 - "GET /test HTTP/1.1" 200 OK
+[QUERY-MATCH] 사용자 질문: 네이버 작년 1분기 실적 알려줘
+[QUERY-MATCH] 추출된 정보: {'company_name': 'NAVER', 'year': 2024, 'quarter': 1}
+INFO:     14.52.8.140:63438 - "POST /api/test_query HTTP/1.1" 200 OK
+INFO:     14.52.8.140:63455 - "GET /logs HTTP/1.1" 200 OK
+INFO:     14.52.8.140:63455 - "GET /api/search_logs HTTP/1.1" 200 OK
+INFO:     14.52.8.140:63460 - "GET /documents HTTP/1.1" 200 OK
+INFO:     14.52.8.140:63460 - "GET /api/companies HTTP/1.1" 200 OK
+INFO:     14.52.8.140:63461 - "GET /logs HTTP/1.1" 200 OK
+INFO:     14.52.8.140:63461 - "GET /api/search_logs HTTP/1.1" 200 OK
+INFO:     14.52.8.140:63461 - "GET / HTTP/1.1" 200 OK
+INFO:     14.52.8.140:63475 - "GET /test HTTP/1.1" 200 OK
+[QUERY-MATCH] 사용자 질문: mirasset 증구너 공시 알려줘
+[QUERY-MATCH] 추출된 정보: {'company_name': 'mirasset', 'year': 2025, 'quarter': 1}
+INFO:     14.52.8.140:63477 - "POST /api/test_query HTTP/1.1" 200 OK
+[QUERY-MATCH] 사용자 질문: mirasset 증구너 공시 알려줘
+[QUERY-MATCH] 추출된 정보: {'company_name': 'mirasset', 'year': 2025, 'quarter': 1}
+INFO:     14.52.8.140:63483 - "POST /api/test_query HTTP/1.1" 200 OK
+INFO:     14.52.8.140:63484 - "GET / HTTP/1.1" 200 OK
+INFO:     118.235.12.111:37358 - "GET / HTTP/1.1" 200 OK
+INFO:     118.235.12.111:37358 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     118.235.12.111:6930 - "GET /test HTTP/1.1" 200 OK
+[QUERY-MATCH] 사용자 질문: 카카오공시알려줘
+[QUERY-MATCH] 추출된 정보: {'company_name': '카카오', 'year': 2025, 'quarter': 1}
+INFO:     118.235.12.111:33102 - "POST /api/test_query HTTP/1.1" 200 OK
+INFO:     118.235.12.111:56704 - "GET /test HTTP/1.1" 200 OK
+INFO:     118.235.12.111:56704 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+[QUERY-MATCH] 사용자 질문: 카카오 공시알려줘
+[QUERY-MATCH] 추출된 정보: {'company_name': '카카오', 'year': 2025, 'quarter': 1}
+INFO:     118.235.12.111:56704 - "POST /api/test_query HTTP/1.1" 200 OK
+[QUERY-MATCH] 사용자 질문: 카카오 공시알려줘
+[QUERY-MATCH] 추출된 정보: {'company_name': '카카오', 'year': 2025, 'quarter': 1}
+INFO:     118.235.12.111:54096 - "POST /api/test_query HTTP/1.1" 200 OK
+INFO:     118.235.12.111:56704 - "GET /test HTTP/1.1" 200 OK
+[QUERY-MATCH] 사용자 질문: 카카오공시알려줘
+[QUERY-MATCH] 추출된 정보: {'company_name': '카카오', 'year': 2025, 'quarter': 1}
+INFO:     118.235.12.111:39026 - "POST /api/test_query HTTP/1.1" 200 OK
+INFO:     118.235.12.111:35782 - "GET /logs HTTP/1.1" 200 OK
+INFO:     118.235.12.111:35782 - "GET /api/search_logs HTTP/1.1" 200 OK
+INFO:     118.235.12.111:35796 - "GET /documents HTTP/1.1" 200 OK
+INFO:     118.235.12.111:35796 - "GET /api/companies HTTP/1.1" 200 OK
+INFO:     118.235.12.111:56326 - "GET / HTTP/1.1" 200 OK
+INFO:     118.235.12.111:58018 - "GET /test HTTP/1.1" 200 OK
+INFO:     118.235.12.111:58018 - "GET /logs HTTP/1.1" 200 OK
+INFO:     118.235.12.111:58018 - "GET /api/search_logs HTTP/1.1" 200 OK
+INFO:     118.235.12.111:58018 - "GET / HTTP/1.1" 200 OK
+INFO:     118.235.12.111:49940 - "GET /logs HTTP/1.1" 200 OK
+INFO:     118.235.12.111:49940 - "GET /api/search_logs HTTP/1.1" 200 OK
+INFO:     118.235.12.111:49940 - "GET /logs HTTP/1.1" 200 OK
+INFO:     118.235.12.111:49940 - "GET /api/search_logs HTTP/1.1" 200 OK
+INFO:     118.235.12.111:40756 - "GET / HTTP/1.1" 200 OK
+INFO:     118.235.12.111:40756 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     118.235.12.111:37586 - "GET /test HTTP/1.1" 200 OK
+[QUERY-MATCH] 사용자 질문: 삼성전자 1분기매출알려줘
+[QUERY-MATCH] 추출된 정보: {'company_name': '삼성전자', 'year': 2025, 'quarter': 1}
+INFO:     118.235.12.111:51046 - "POST /api/test_query HTTP/1.1" 200 OK
+INFO:     118.235.12.111:50414 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     118.235.12.111:50414 - "GET / HTTP/1.1" 200 OK
+INFO:     118.235.12.111:50414 - "GET /test HTTP/1.1" 200 OK
+[QUERY-MATCH] 사용자 질문: KT 공시얼려줘
+[QUERY-MATCH] 추출된 정보: {'company_name': '케이티', 'year': 2025, 'quarter': 1}
+INFO:     118.235.12.111:50406 - "POST /api/test_query HTTP/1.1" 200 OK
+[QUERY-MATCH] 사용자 질문: 한전 공시얼려줘
+[QUERY-MATCH] 추출된 정보: {'company_name': '한국전력공사', 'year': 2025, 'quarter': 1}
+INFO:     118.235.12.111:35142 - "POST /api/test_query HTTP/1.1" 200 OK
+INFO:     118.235.12.111:59230 - "GET /logs HTTP/1.1" 200 OK
+INFO:     118.235.12.111:59230 - "GET /api/search_logs HTTP/1.1" 200 OK
+INFO:     118.235.12.111:62894 - "GET / HTTP/1.1" 200 OK
+INFO:     118.235.12.111:62894 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     118.235.12.111:62894 - "GET /logs HTTP/1.1" 200 OK
+INFO:     118.235.12.111:62894 - "GET /api/search_logs HTTP/1.1" 200 OK
+INFO:     175.209.47.149:56012 - "GET / HTTP/1.1" 200 OK
+INFO:     175.209.47.149:56012 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     27.0.238.114:59108 - "GET / HTTP/1.1" 200 OK
+INFO:     118.235.7.211:56616 - "GET / HTTP/1.1" 200 OK
+INFO:     118.235.7.211:56616 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     118.235.7.211:56616 - "GET /logs HTTP/1.1" 200 OK
+INFO:     118.235.7.211:56616 - "GET /api/search_logs HTTP/1.1" 200 OK
+INFO:     112.169.203.122:53036 - "GET / HTTP/1.1" 200 OK
+INFO:     112.169.203.122:53036 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     112.169.203.122:53036 - "GET /logs HTTP/1.1" 200 OK
+INFO:     112.169.203.122:53036 - "GET /api/search_logs HTTP/1.1" 200 OK
+INFO:     112.169.203.122:50933 - "GET / HTTP/1.1" 200 OK
+INFO:     112.169.203.122:50933 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     112.169.203.122:50933 - "GET /logs HTTP/1.1" 200 OK
+INFO:     112.169.203.122:50933 - "GET /api/search_logs HTTP/1.1" 200 OK
+INFO:     112.169.203.122:50934 - "GET / HTTP/1.1" 200 OK
+INFO:     175.209.47.149:51456 - "GET / HTTP/1.1" 200 OK
+INFO:     175.209.47.149:51456 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     118.235.6.37:4002 - "GET / HTTP/1.1" 200 OK
+INFO:     118.235.6.37:4002 - "GET /logs HTTP/1.1" 200 OK
+INFO:     118.235.6.37:4002 - "GET /api/search_logs HTTP/1.1" 200 OK
+INFO:     118.235.6.37:4002 - "GET / HTTP/1.1" 200 OK
+INFO:     118.235.6.37:30464 - "GET /test HTTP/1.1" 200 OK
+INFO:     118.235.6.37:30464 - "GET /documents HTTP/1.1" 200 OK
+INFO:     118.235.6.37:30464 - "GET /api/companies HTTP/1.1" 200 OK
+INFO:     118.235.6.37:47822 - "GET / HTTP/1.1" 200 OK
+INFO:     118.235.6.37:47822 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     118.235.6.37:47822 - "GET /logs HTTP/1.1" 200 OK
+INFO:     118.235.6.37:47822 - "GET /api/search_logs HTTP/1.1" 200 OK
+WARNING:  Invalid HTTP request received.
+INFO:     195.184.76.23:48327 - "GET / HTTP/1.1" 200 OK
+INFO:     195.184.76.0:48641 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     14.32.186.148:60536 - "GET / HTTP/1.1" 200 OK
+INFO:     14.32.186.148:60536 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     14.32.186.148:60536 - "GET /logs HTTP/1.1" 200 OK
+INFO:     14.32.186.148:60536 - "GET /api/search_logs HTTP/1.1" 200 OK
+INFO:     14.47.155.233:49872 - "GET /test HTTP/1.1" 200 OK
+INFO:     14.47.155.233:49872 - "GET / HTTP/1.1" 200 OK
+INFO:     14.47.155.233:49905 - "GET /documents HTTP/1.1" 200 OK
+INFO:     14.47.155.233:49905 - "GET /api/companies HTTP/1.1" 200 OK
+INFO:     14.47.155.233:49905 - "GET /logs HTTP/1.1" 200 OK
+INFO:     14.47.155.233:49905 - "GET /api/search_logs HTTP/1.1" 200 OK
+INFO:     14.47.155.233:49905 - "GET /test HTTP/1.1" 200 OK
+INFO:     14.47.155.233:49905 - "GET / HTTP/1.1" 200 OK
+WARNING:  Invalid HTTP request received.
+INFO:     69.164.217.74:44588 - "GET / HTTP/1.1" 200 OK
+INFO:     172.105.128.13:22846 - "GET / HTTP/1.1" 200 OK
+INFO:     172.236.228.39:11788 - "GET / HTTP/1.1" 200 OK
+INFO:     35.203.210.10:61598 - "GET / HTTP/1.1" 200 OK
+INFO:     162.216.150.72:61200 - "GET /.well-known/security.txt HTTP/1.1" 404 Not Found
+INFO:     162.216.149.25:58250 - "GET / HTTP/1.1" 200 OK
+INFO:     14.52.8.140:50116 - "GET / HTTP/1.1" 200 OK
+INFO:     14.52.8.140:50116 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     14.52.8.140:50116 - "GET /test HTTP/1.1" 200 OK
+INFO:     14.52.8.140:50116 - "GET /documents HTTP/1.1" 200 OK
+INFO:     14.52.8.140:50116 - "GET /api/companies HTTP/1.1" 200 OK
+INFO:     14.52.8.140:61935 - "GET / HTTP/1.1" 200 OK
+WARNING:  Invalid HTTP request received.
+INFO:     222.186.13.130:42836 - "GET / HTTP/1.1" 200 OK
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     222.186.13.130:42858 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     222.186.13.130:42864 - "GET /robots.txt HTTP/1.1" 404 Not Found
+INFO:     222.186.13.130:42880 - "GET /.well-known/security.txt HTTP/1.1" 404 Not Found
+INFO:     222.186.13.130:42882 - "GET /sitemap.xml HTTP/1.1" 404 Not Found
+INFO:     222.186.13.130:42886 - "GET /llms.txt HTTP/1.1" 404 Not Found
+INFO:     147.185.133.145:58406 - "GET / HTTP/1.1" 200 OK
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     35.203.211.103:57944 - "GET / HTTP/1.1" 200 OK
+WARNING:  Invalid HTTP request received.
+INFO:     91.196.152.41:56089 - "GET / HTTP/1.1" 200 OK
+INFO:     91.196.152.228:42437 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     91.230.168.193:55513 - "GET / HTTP/1.1" 200 OK
+INFO:     195.184.76.152:53739 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     147.185.133.194:64468 - "GET / HTTP/1.1" 200 OK
+INFO:     147.185.133.68:64496 - "GET / HTTP/1.1" 200 OK
+INFO:     172.236.228.38:13328 - "GET / HTTP/1.1" 200 OK
+WARNING:  Invalid HTTP request received.
+INFO:     195.184.76.214:56779 - "GET / HTTP/1.1" 200 OK
+INFO:     195.184.76.235:52349 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     175.208.138.6:49770 - "GET / HTTP/1.1" 200 OK
+INFO:     175.208.138.6:49770 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     175.208.138.6:49784 - "GET /test HTTP/1.1" 200 OK
+INFO:     175.208.138.6:49787 - "GET /logs HTTP/1.1" 200 OK
+INFO:     175.208.138.6:49787 - "GET /api/search_logs HTTP/1.1" 200 OK
+INFO:     175.208.138.6:49787 - "GET /documents HTTP/1.1" 200 OK
+INFO:     175.208.138.6:49787 - "GET /api/companies HTTP/1.1" 200 OK
